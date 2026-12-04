@@ -1,0 +1,22 @@
+## @file
+#  TuiPkg - generic text-mode UI library for UEFI (no HII / Setup dependency).
+#
+#  Copyright (c) 2026, edk2-tui contributors.
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  DEC_SPECIFICATION = 0x00010005
+  PACKAGE_NAME      = TuiPkg
+  PACKAGE_GUID      = 0b6e3c52-71d4-4f0a-b5c9-8e2a14d7f360
+  PACKAGE_VERSION   = 0.1
+
+[Includes]
+  Include
+
+[LibraryClasses]
+  ##  @libraryclass  Text-mode widget toolkit.
+  TuiLib|Include/Library/TuiLib.h
+
+[Guids]
+  gTuiPkgTokenSpaceGuid = { 0x3c9f1a20, 0x5d6b, 0x4e18, { 0x9a, 0x47, 0xb2, 0x0e, 0x6c, 0x81, 0xd5, 0x3f } }

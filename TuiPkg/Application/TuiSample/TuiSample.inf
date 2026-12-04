@@ -1,0 +1,30 @@
+## @file
+#  TuiSample - standalone TuiLib demo and acceptance-test target.
+#
+#  Copyright (c) 2026, edk2-tui contributors.
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION    = 0x00010017
+  BASE_NAME      = TuiSample
+  FILE_GUID      = 2f5a8c17-6be0-4d33-9e41-c07db2a58f16
+  MODULE_TYPE    = UEFI_APPLICATION
+  VERSION_STRING = 1.0
+  ENTRY_POINT    = TuiSampleMain
+
+[Sources]
+  TuiSample.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  TuiPkg/TuiPkg.dec
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  TuiLib
+  UefiLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+  PrintLib

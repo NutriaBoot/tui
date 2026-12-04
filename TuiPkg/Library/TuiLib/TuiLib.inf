@@ -1,0 +1,39 @@
+## @file
+#  TuiLib - reusable text-mode UI toolkit (Simple Text Output / Input).
+#
+#  Copyright (c) 2026, edk2-tui contributors.
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION    = 0x00010017
+  BASE_NAME      = TuiLib
+  FILE_GUID      = 6a0c2f4e-93b1-4d57-a8e2-3f1d7c5b9a01
+  MODULE_TYPE    = UEFI_APPLICATION
+  VERSION_STRING = 1.0
+  LIBRARY_CLASS  = TuiLib|UEFI_APPLICATION UEFI_DRIVER DXE_DRIVER DXE_RUNTIME_DRIVER
+
+[Sources]
+  TuiInternal.h
+  TuiScreen.c
+  TuiCore.c
+  TuiWidgets.c
+  TuiField.c
+  TuiDialog.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  TuiPkg/TuiPkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  UefiLib
+  PrintLib
+  DebugLib
+
+[Protocols]
+  gEfiSimpleTextInputExProtocolGuid    ## SOMETIMES_CONSUMES
