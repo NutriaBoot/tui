@@ -23,10 +23,12 @@ Setup code; usable from any UEFI application or driver.
 ## Sample
 
 `TuiPkg/Application/TuiSample` is an Aptio-like setup screen that exercises
-every widget. Build standalone:
+every widget. Build standalone (with the edk2-setup checkout beside this
+one, see its README):
 
 ```sh
-build -p TuiPkg/TuiPkg.dsc -a X64 -t GCC -b DEBUG
+../edk2-setup/scripts/build.sh TuiPkg/TuiPkg.dsc X64 DEBUG
+# -> ../workspace/Build/TuiPkg/DEBUG_GCC/X64/TuiSample.efi
 ```
 
 `tests/m2_tui_sample.py` drives it in QEMU through the emulated PS/2
