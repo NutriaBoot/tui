@@ -1,40 +1,48 @@
-# NutriaBoot TUI (TuiPkg)
+# NutriaBoot TUI
 
-Small, reusable text-mode UI toolkit for UEFI, built on
-`EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL` and `EFI_SIMPLE_TEXT_INPUT(_EX)_PROTOCOL`.
-Works on GOP consoles and on serial terminals. No dependency on HII or on any
-Setup code; usable from any UEFI application or driver.
+TuiPkg is a text-mode user interface library for UEFI applications and
+drivers. It draws through `EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL` and reads keys
+through `EFI_SIMPLE_TEXT_INPUT_PROTOCOL` (or the `Ex` variant), so it works
+on graphics consoles and on serial terminals. It does not depend on HII or on
+the NutriaBoot setup code. [NutriaBoot Setup](https://github.com/NutriaBoot/setup)
+uses it for its PC build.
 
-## Features
+## Overview
 
-- Cell back buffer with differential flush (only changed cells are written)
-- Widget tree with pluggable widget classes (`TUI_WIDGET_CLASS`), focus and
-  bubbling event dispatch
-- Layout: row, column, grid; fixed / measured / weighted fill sizes; frames
-- Widgets: label, tab bar, scrolling list, text view, menu, and a settings
-  field with kinds toggle, choice, numeric, text, password, ordered list,
-  date, time, button, subtitle; disabled / hidden / error states
-- Modal dialogs: message box, choice list, text / password input, number
-  input with range check, reorder dialog
-- Central theme (colors per role, ASCII frame fallback) and localizable
-  dialog strings
-- Keyboard only; wide (CJK) characters supported in layout
+The screen is a tree of widgets with focus handling and event dispatch.
+Widget classes are pluggable (`TUI_WIDGET_CLASS`). Layout is by row, column
+or grid with fixed, measured or weighted sizes.
 
-## Sample
+Widgets: label, tab bar, scrolling list, text view, menu, and setting fields
+(toggle, choice, number, text, password, ordered list, date, time, button,
+subtitle). Dialogs: message, choice, text and password input, number input
+with range check, reordering. Colors and dialog strings are set in one place
+(`TUI_SCREEN`), so applications can theme and translate them. Wide (CJK)
+characters are laid out as two cells.
 
-`TuiPkg/Application/TuiSample` is an Aptio-like setup screen that exercises
-every widget. Build standalone (with the edk2-setup checkout beside this
-one, see its README):
+Output goes to a cell buffer; only changed cells are written to the console.
 
-```sh
-../edk2-setup/scripts/build.sh TuiPkg/TuiPkg.dsc X64 DEBUG
-# -> ../workspace/Build/TuiPkg/DEBUG_GCC/X64/TuiSample.efi
-```
+The public interface is `TuiPkg/Include/Library/TuiLib.h`.
 
-`tests/m2_tui_sample.py` drives it in QEMU through the emulated PS/2
-keyboard and checks the resulting values (uses the harness from
-`edk2-setup/scripts`).
+## Building
+
+TuiPkg builds with the scripts of NutriaBoot Setup. With the `edk2-setup`
+checkout next to this one (see its README):
+
+    ../edk2-setup/scripts/build.sh TuiPkg/TuiPkg.dsc X64 DEBUG
+
+This builds the sample application `TuiPkg/Application/TuiSample`, a setup
+screen that uses every widget, to
+`../workspace/Build/TuiPkg/DEBUG_GCC/X64/TuiSample.efi`.
+
+## Testing
+
+`tests/m2_tui_sample.py` runs the sample in QEMU from the UEFI Shell and
+operates it with the emulated PS/2 keyboard. It uses the QEMU harness in
+`edk2-setup/scripts`:
+
+    python3 tests/m2_tui_sample.py <ovmf firmware directory> <TuiSample.efi>
 
 ## License
 
-BSD-2-Clause-Patent.
+BSD-2-Clause-Patent. See [License.txt](License.txt).
