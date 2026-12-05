@@ -1,11 +1,23 @@
 # NutriaBoot TUI
 
+<img src="docs/images/logo.svg" width="96" alt="NutriaBoot logo">
+
 TuiPkg is a text-mode user interface library for UEFI applications and
 drivers. It draws through `EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL` and reads keys
 through `EFI_SIMPLE_TEXT_INPUT_PROTOCOL` (or the `Ex` variant), so it works
 on graphics consoles and on serial terminals. It does not depend on HII or on
 the NutriaBoot setup code. [NutriaBoot Setup](https://github.com/NutriaBoot/setup)
 uses it for its PC build.
+
+## Screenshots
+
+The TuiPkg sample application.
+
+![Sample application](docs/images/sample.png)
+
+A choice dialog.
+
+![Choice dialog](docs/images/dialog.png)
 
 ## Overview
 
