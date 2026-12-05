@@ -1,4 +1,4 @@
-# edk2-tui (TuiPkg)
+# NutriaBoot TUI (TuiPkg)
 
 Small, reusable text-mode UI toolkit for UEFI, built on
 `EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL` and `EFI_SIMPLE_TEXT_INPUT(_EX)_PROTOCOL`.
